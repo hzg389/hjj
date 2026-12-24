@@ -1,0 +1,388 @@
+DIRTY_INSTALL_DELL_G3_LOG.txt   r1224   2026-12-24 (Beijing time)
+Sandbox runs of the real package on a mock of the player's folder, PowerShell 7.4.6 on Linux standing in for
+Windows PowerShell 5.1 (every .ps1 also passed ps2lint; no PS 7 operators). Nothing here ran on the player's PC.
+
+================================================================================================
+A. THE MOCK ("his PC" before cleaning)
+================================================================================================
+Mods\Project Nostalgia EM3 built from: Nostalgia Specs + Lang/en (Submod zips), his 141 real command scripts of
+2026-12-17 13:55, OMC person prototypes, Real-Person kit models, the 1.70.0 + 1.70.35 + 1.70.37 upgrade files,
+_omc\version.txt v7.4, _omc\upgrade_version.txt 1.70.37, _omc\manifest.txt.
+Then dirtied:
+  1. legacy OMC leftovers: 029omc_emt_legacy (unit.xml + one MAS big_norm.dds), 101omc_oldcar_v33 (unit.xml + big.dds only)
+  2. old logs in the mod folder: Nostalgia_Upgrade_log.txt, Nostalgia_EM3LA_Fix_log.txt, Nostalgia_Check_log.txt, Nostalgia_Glass_log.txt
+  3. EM2 M2 V11 files + campaign missions 81 / 82 (map omc_em2_01 / 02, final="1" moved to 81) + campaignprogress lines
+  4. V12 "E2 V12 Fixed" exactly as its Install.ps1 lays it down: 1012 files over the mod (928 new, rest overwritten
+     with originals in _omc\backup_e2_v12_fixed\original), Lang / Specs portraits lines, v2in1 blocks in
+     LAVehicleSwitcher.script, LASiren.script, entercar.script
+  (stand-ins: base-OMC small icons the mock lacks were copied from an original unit so the icon check is meaningful)
+
+================================================================================================
+B. PASS 1   Nostalgia_Restore.ps1 -CleanLegacy -Strict -VerifyTwice   (exit 0)
+================================================================================================
+Nostalgia_EM3 restore r1224  (baseline 2026-12-14 .. 12-18, 1.70.35 + 1.70.37)
+(PowerShell 7.4.6, the player uses Windows PowerShell 5.1)
+模组文件夹：/home/claude/mock/game/Mods/Project Nostalgia EM3
+老式车底包：v7.4    升级版本：1.70.37
+清单：1218 以后的包放过的文件 1163 个，合格单位文件 785 个，老式车安装记录 3158 条
+
+==== 第 1 步  清理 12 月 18 日以后的东西 ====
+  脚本里去掉别人插的段落：Scripts\Game\Command\LAVehicleSwitcher.script
+  脚本里去掉别人插的段落：Scripts\Game\Command\entercar.script
+  脚本里去掉别人插的段落：Scripts\Game\Command\LASiren.script
+  去掉不合格单位的条目：Lang\en\infotexts.xml
+  去掉不合格单位的条目：Lang\en\portraits.xml
+  去掉不合格单位的条目：Specs\portraits.xml
+  战役列表去掉地图不在的关：81, 82
+本轮：移走 892 个，改动文本 8 处（累计）；这一轮做了 900 件事
+
+==== 第 2 步  装合格单位（90 分以上）====
+合格单位文件已就位（新加 534 个）
+
+==== 第 3 步  重新装 12 月 18 日的基线（1.70.35 升级包 + 修复器 1.70.37）====
+    Nostalgia_EM3 升级包 1.70.35（1028 个文件）
+    担架队走后门：已改（之前装过）
+    人员走前门上车：already (entercar.script)
+    担架装车后分成两个人：updated (putincar.script)
+    担架队放进病人后分开上车：already (entercar.script)
+    轻型救护车只接伤情稳定的病人：changed (putincar.script) / changed (entercar.script)
+    消防车接水带（右键能接上）：changed (attachfirehose.script) / changed (attachfirehose.script)
+    追捕枪手时警员会掏枪还击：changed (LAChase.script)
+    换涂装按钮（206 / 207 / 237 / 245 / 246）：changed (LAVehicleSwitcher.script)
+    新买车单位的名字和英文说明：245 行已加 / 已更新
+    空的运船车可以上人：已改（之前装过）
+    徒手救人脚本：保持原样（清掉以前加的 0 处）
+    每辆我方车最多 6 人：0 辆已改
+    警笛脚本：LASiren.script，接上 14 / 14 个新车型
+    NAW / 四驱 / 西德车各自的警笛：ok: 59 cars, 155 sounds
+    Geriatric ambulance takes every patient: nothing to remove
+    Warning light check: many corona pictures not found (corona_bluelight.tga, corona_redlight.tga, corona4_yellow.tga, corona10_red.tga, corona3_white.tga), they must be somewhere else; nothing changed
+    复检通过：1028 个文件逐个核对，全部是 1.70.35 的新版，没有旧补丁混进来。
+    升级包 1.70.35 装好了：1028 个文件，全部校验通过（新文件 2 个）。它已经包含之前所有的补丁 / 升级包。
+    以后如果重新安装（1_Install_PlanA），装完再升级一次就行。
+  1.70.35 升级：退出码 0
+    Nostalgia_EM3 修复器 1.66.16 (in v1.67)
+    * 1.66.13: roof paint fixed on 121 / 125 / 126 / 211 / 216
+    * 1.66.13: pursuit cars 181 / 182: dark glass, no suspects
+    * 1.66.14: 175 Cadillac ALS: dent under AMBULANCE flattened
+    * 1.66.14: off-road / truck terrain class (65 cars, faster on grass)
+    * 1.66.15: 234 is now the UAZ-3962 High-Roof 4x4 Ambulance (Russia) - real model, high roof kept
+    * 1.66.15: 237 RAF-977 is now a normal city ambulance (03): no REANIMATSIYA paint, feldsher + attendant, price 450
+    * 1.66.15: convertible top works again in game (roof button, night, rain); buy screen still shows the car open
+    * 1.66.15: seats: WC-54 x2 and GAZ-24-03 = 3; UAZ-452A x2 = 2 (v1.70: VAZ call cars 2 or 1)
+    * 1.66.15: police transports: max 4 suspects (2 in armored cars, 0 in command posts); v1.70: buses and riot trucks seat 6, no suspects
+    * 1.66.16: floodlights of old ambulances dimmer and warmer by era (to 1959 / 1960s / 1970-73); 1974+ unchanged
+    模组位置：/home/claude/mock/game/Mods/Project Nostalgia EM3
+    文件：已经由 v1.67 升级包装好（这里只做下面的数值修改）
+    omc_pursuit69：不能再装嫌疑犯（已改）
+    没有找到用 omc_pursuit69 的 unit.xml
+    omc_pursuit71：不能再装嫌疑犯（已改）
+    没有找到用 omc_pursuit71 的 unit.xml
+    234 改名「High-Roof 4x4」：0 个语言文件
+    越野 / 卡车地形类：70 辆已改，3 辆之前改过
+    敞篷车雨篷脚本：已改（雨篷按钮 / 夜里 / 下雨会升起）
+    没有找到用 omc_reanimobil 的 unit.xml
+    没有找到用 omc_t7_command_post_1962 的 unit.xml
+    没有找到用 omc_t8_command_post_1962 的 unit.xml
+    座位 / 载人数（买车菜单）：17 处已改，2 处之前改过
+    警车载人 / 嫌疑犯（原型）：16 处已改，0 处之前改过
+    名字 / 说明：0 个语言文件已改（234 = UAZ-3962 高顶，237 = RAF-977 普通救护车）
+    老救护车探照灯调暗：52 辆车（176 个数值）；1974 年以后的不变
+    全部修好了 (o^^o)  直接双击 3_Play_With_Watch 玩就行，不用重装。
+    原来的文件备份在：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/fix_backup/original
+  自带修复器：退出码 0
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/g67_trauma76_fd.png__dark.png
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/g67_trauma76_private.png__dark.png
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/g67_trauma76_hospital.png__dark.png
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/g67_trauma76_county.png__dark.png
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/g67_trauma76_county_sheriff_rescue.png__dark.png
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/g67_raf977_moscow.png__dark.png
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/g67_raf977_provincial.png__dark.png
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/g67_237_reanimobil.png__dark.png
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/g67_vaz_city.png__dark.png
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/g67_vaz_ktw_yu.png__dark.png
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/g67_vaz_rural.png__dark.png
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/g67_vaz_ktw_sanitarny.png__dark.png
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/g67_vaz_housecall_crb.png__dark.png
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/g67_vaz_housecall_plain.png__dark.png
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/g67_vaz_housecall_yu.png__dark.png
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/g67_als_type2_74.png__dark.png
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/g67_als_wagon72.png__dark.png
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/g67_naw190.png__dark.png
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/d48_chevy_sd_ambulance.png__dark.png
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/d48_chevy_sd_fire.png__dark.png
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/dv_230.png__dark.png
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/omc_vaz2102_yu.png__dark.png
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/omc_opel_blitz_rtw.png__dark.png
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/omc_ford_transit_rtw.png__dark.png
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/omc_unimog404_rtw.png__dark.png
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/omc_l408_rtw.png__dark.png
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/omc_vwlt31_rtw.png__dark.png
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/omc_bremer_208_rtw.png__dark.png
+    车窗：深色玻璃（默认）。2 辆车的贴图已换好。
+    有 28 个文件缺失，请把 Nostalgia_Glass_log.txt 发给 Claude。
+  车窗：退出码 1（1 = 有的车窗贴图在别处，车照样能用）
+    EM3 LA 任务脚本里 LA 作者留下的毛病：修了 0 处
+    EM3 LA 地图里卡死游戏的挖路工人动作：改了 0 张地图
+    EM3 LA V1.6.20：补了 0 件家具，0 座改了名字的房子，原来就有的 0 个没动
+    EM3 LA V1.6.21：音乐没改成，原因写在 Nostalgia_EM3LA_Fix_log.txt
+    EM3 LA V1.6.19：有东西没改成，原因写在 Nostalgia_EM3LA_Fix_log.txt
+  EM3 LA：退出码 0
+    最后复检通过：游戏里现在是 1.70.35，1028 个文件都登记好了。
+    以后想确认有没有被旧补丁盖掉，双击 8_Check_Version.cmd 就行。
+  记录版本：退出码 0
+    Nostalgia_EM3 修复器 1.70.37
+    模组位置：/home/claude/mock/game/Mods/Project Nostalgia EM3
+    
+    修好了，模组现在是 1.70.37。
+      1 四辆带水炮的水罐车不再有一键部署水带，点了不会再闪退；水炮照旧。水带只接在能接水带的消防车上。
+      2 这个模组里没有 CCFD Diver 这个人，潜水员这一项没改。
+      3 警方追捕换回 LA 原版。
+      4 自由模式送医院：担架队用游戏自己的抬人动作把病人抬进医院；抬不进去就放回车上，车回基地时一样算送到。
+      5 西德农村救护车六款的蓝色转灯去掉了辫子，灯照样转。
+      6 警官、救护车司机和普通救护车人员拿着医疗箱，可以把受了伤但没倒下的我方人员治到满血。
+      7 每辆车最多坐 6 人：205 西德消防人员车和 243 西德警察人员车从 8 座改成 6 座。
+      细节：文件 换了 8 个，已经是新的 0 个；水带 changed attachfirehose.script / changed / changed；追捕 changed LAChase.script / removed；潜水员 模组里没有 CCFD Diver（FF_DIVER），潜水员没改；座位 改成 6 座 0 辆
+    复检：自己的文件 8 / 8 个是新的，追捕 已是原版，水带 只接能接的车，座位 都不超过 6 个。
+    Em4.exe 读不懂，内存补丁没法检查。
+    想撤销的话双击 撤销修复.cmd。
+  修复器 1.70.37：退出码 0
+上下车白名单（29 个原型）写进 Scripts\Game\Command\entercar.script
+
+==== 第 4 步  检查 ====
+问题：0
+
+==== 第 5 步  第二遍清理（应该什么都不用做） ====
+本轮：移走 892 个，改动文本 47 处（累计）；这一轮做了 0 件事
+第二遍：0 件事，干净。
+
+完成。拿出来的东西都在 _omc\q1224\20261224_140709，想退回就双击 2_Undo.cmd。
+
+================================================================================================
+C. PASS 2   same command again on the cleaned folder   (exit 0)
+================================================================================================
+Nostalgia_EM3 restore r1224  (baseline 2026-12-14 .. 12-18, 1.70.35 + 1.70.37)
+(PowerShell 7.4.6, the player uses Windows PowerShell 5.1)
+模组文件夹：/home/claude/mock/game/Mods/Project Nostalgia EM3
+老式车底包：v7.4    升级版本：1.70.37
+清单：1218 以后的包放过的文件 1163 个，合格单位文件 785 个，老式车安装记录 3187 条
+
+==== 第 1 步  清理 12 月 18 日以后的东西 ====
+  脚本里去掉别人插的段落：Scripts\Game\Command\entercar.script
+本轮：移走 0 个，改动文本 1 处（累计）；这一轮做了 1 件事
+
+==== 第 2 步  装合格单位（90 分以上）====
+合格单位文件已就位（新加 0 个）
+
+==== 第 3 步  重新装 12 月 18 日的基线（1.70.35 升级包 + 修复器 1.70.37）====
+    Nostalgia_EM3 升级包 1.70.35（1028 个文件）
+    担架队走后门：已改（之前装过）
+    人员走前门上车：already (entercar.script)
+    担架装车后分成两个人：updated (putincar.script)
+    担架队放进病人后分开上车：already (entercar.script)
+    轻型救护车只接伤情稳定的病人：already (putincar.script) / already (entercar.script)
+    消防车接水带（右键能接上）：updated (attachfirehose.script) / updated (attachfirehose.script)
+    追捕枪手时警员会掏枪还击：changed (LAChase.script)
+    换涂装按钮（206 / 207 / 237 / 245 / 246）：already (LAVehicleSwitcher.script)
+    新买车单位的名字和英文说明：38 行已加 / 已更新
+    空的运船车可以上人：已改（之前装过）
+    徒手救人脚本：保持原样（清掉以前加的 0 处）
+    每辆我方车最多 6 人：0 辆已改
+    警笛脚本：LASiren.script，接上 14 / 14 个新车型
+    NAW / 四驱 / 西德车各自的警笛：ok: 59 cars, 155 sounds
+    Geriatric ambulance takes every patient: nothing to remove
+    Warning light check: many corona pictures not found (corona_bluelight.tga, corona_redlight.tga, corona4_yellow.tga, corona10_red.tga, corona3_white.tga), they must be somewhere else; nothing changed
+    复检通过：1028 个文件逐个核对，全部是 1.70.35 的新版，没有旧补丁混进来。
+    升级包 1.70.35 装好了：1028 个文件，全部校验通过（新文件 0 个）。它已经包含之前所有的补丁 / 升级包。
+    以后如果重新安装（1_Install_PlanA），装完再升级一次就行。
+  1.70.35 升级：退出码 0
+    Nostalgia_EM3 修复器 1.66.16 (in v1.67)
+    * 1.66.13: roof paint fixed on 121 / 125 / 126 / 211 / 216
+    * 1.66.13: pursuit cars 181 / 182: dark glass, no suspects
+    * 1.66.14: 175 Cadillac ALS: dent under AMBULANCE flattened
+    * 1.66.14: off-road / truck terrain class (65 cars, faster on grass)
+    * 1.66.15: 234 is now the UAZ-3962 High-Roof 4x4 Ambulance (Russia) - real model, high roof kept
+    * 1.66.15: 237 RAF-977 is now a normal city ambulance (03): no REANIMATSIYA paint, feldsher + attendant, price 450
+    * 1.66.15: convertible top works again in game (roof button, night, rain); buy screen still shows the car open
+    * 1.66.15: seats: WC-54 x2 and GAZ-24-03 = 3; UAZ-452A x2 = 2 (v1.70: VAZ call cars 2 or 1)
+    * 1.66.15: police transports: max 4 suspects (2 in armored cars, 0 in command posts); v1.70: buses and riot trucks seat 6, no suspects
+    * 1.66.16: floodlights of old ambulances dimmer and warmer by era (to 1959 / 1960s / 1970-73); 1974+ unchanged
+    模组位置：/home/claude/mock/game/Mods/Project Nostalgia EM3
+    文件：已经由 v1.67 升级包装好（这里只做下面的数值修改）
+    omc_pursuit69：不能再装嫌疑犯（已改）
+    没有找到用 omc_pursuit69 的 unit.xml
+    omc_pursuit71：不能再装嫌疑犯（已改）
+    没有找到用 omc_pursuit71 的 unit.xml
+    234 改名「High-Roof 4x4」：0 个语言文件
+    越野 / 卡车地形类：70 辆已改，3 辆之前改过
+    敞篷车雨篷脚本：已改（雨篷按钮 / 夜里 / 下雨会升起）
+    没有找到用 omc_reanimobil 的 unit.xml
+    没有找到用 omc_t7_command_post_1962 的 unit.xml
+    没有找到用 omc_t8_command_post_1962 的 unit.xml
+    座位 / 载人数（买车菜单）：5 处已改，14 处之前改过
+    警车载人 / 嫌疑犯（原型）：16 处已改，0 处之前改过
+    名字 / 说明：0 个语言文件已改（234 = UAZ-3962 高顶，237 = RAF-977 普通救护车）
+    老救护车探照灯调暗：52 辆车（176 个数值）；1974 年以后的不变
+    全部修好了 (o^^o)  直接双击 3_Play_With_Watch 玩就行，不用重装。
+    原来的文件备份在：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/fix_backup/original
+  自带修复器：退出码 0
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/g67_trauma76_fd.png__dark.png
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/g67_trauma76_private.png__dark.png
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/g67_trauma76_hospital.png__dark.png
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/g67_trauma76_county.png__dark.png
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/g67_trauma76_county_sheriff_rescue.png__dark.png
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/g67_raf977_moscow.png__dark.png
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/g67_raf977_provincial.png__dark.png
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/g67_237_reanimobil.png__dark.png
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/g67_vaz_city.png__dark.png
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/g67_vaz_ktw_yu.png__dark.png
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/g67_vaz_rural.png__dark.png
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/g67_vaz_ktw_sanitarny.png__dark.png
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/g67_vaz_housecall_crb.png__dark.png
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/g67_vaz_housecall_plain.png__dark.png
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/g67_vaz_housecall_yu.png__dark.png
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/g67_als_type2_74.png__dark.png
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/g67_als_wagon72.png__dark.png
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/g67_naw190.png__dark.png
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/d48_chevy_sd_ambulance.png__dark.png
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/d48_chevy_sd_fire.png__dark.png
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/dv_230.png__dark.png
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/omc_vaz2102_yu.png__dark.png
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/omc_opel_blitz_rtw.png__dark.png
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/omc_ford_transit_rtw.png__dark.png
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/omc_unimog404_rtw.png__dark.png
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/omc_l408_rtw.png__dark.png
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/omc_vwlt31_rtw.png__dark.png
+    缺文件：/home/claude/mock/game/Mods/Project Nostalgia EM3/_omc/glass/Models/Vehicles/OldMedicalCar/omc_bremer_208_rtw.png__dark.png
+    车窗：深色玻璃（默认）。2 辆车的贴图已换好。
+    有 28 个文件缺失，请把 Nostalgia_Glass_log.txt 发给 Claude。
+  车窗：退出码 1（1 = 有的车窗贴图在别处，车照样能用）
+    EM3 LA 任务脚本里 LA 作者留下的毛病：修了 0 处
+    EM3 LA 地图里卡死游戏的挖路工人动作：改了 0 张地图
+    EM3 LA V1.6.20：补了 0 件家具，0 座改了名字的房子，原来就有的 0 个没动
+    EM3 LA V1.6.21：音乐没改成，原因写在 Nostalgia_EM3LA_Fix_log.txt
+    EM3 LA V1.6.19：有东西没改成，原因写在 Nostalgia_EM3LA_Fix_log.txt
+  EM3 LA：退出码 0
+    最后复检通过：游戏里现在是 1.70.35，1028 个文件都登记好了。
+    以后想确认有没有被旧补丁盖掉，双击 8_Check_Version.cmd 就行。
+  记录版本：退出码 0
+    Nostalgia_EM3 修复器 1.70.37
+    模组位置：/home/claude/mock/game/Mods/Project Nostalgia EM3
+    
+    修好了，模组现在是 1.70.37。
+      1 四辆带水炮的水罐车不再有一键部署水带，点了不会再闪退；水炮照旧。水带只接在能接水带的消防车上。
+      2 这个模组里没有 CCFD Diver 这个人，潜水员这一项没改。
+      3 警方追捕换回 LA 原版。
+      4 自由模式送医院：担架队用游戏自己的抬人动作把病人抬进医院；抬不进去就放回车上，车回基地时一样算送到。
+      5 西德农村救护车六款的蓝色转灯去掉了辫子，灯照样转。
+      6 警官、救护车司机和普通救护车人员拿着医疗箱，可以把受了伤但没倒下的我方人员治到满血。
+      7 每辆车最多坐 6 人：205 西德消防人员车和 243 西德警察人员车从 8 座改成 6 座。
+      细节：文件 换了 8 个，已经是新的 0 个；水带 changed attachfirehose.script / changed / changed；追捕 changed LAChase.script / removed；潜水员 模组里没有 CCFD Diver（FF_DIVER），潜水员没改；座位 改成 6 座 0 辆
+    复检：自己的文件 8 / 8 个是新的，追捕 已是原版，水带 只接能接的车，座位 都不超过 6 个。
+    Em4.exe 读不懂，内存补丁没法检查。
+    想撤销的话双击 撤销修复.cmd。
+  修复器 1.70.37：退出码 0
+上下车白名单（29 个原型）写进 Scripts\Game\Command\entercar.script
+
+==== 第 4 步  检查 ====
+问题：0
+
+==== 第 5 步  第二遍清理（应该什么都不用做） ====
+本轮：移走 0 个，改动文本 2 处（累计）；这一轮做了 0 件事
+第二遍：0 件事，干净。
+
+完成。拿出来的东西都在 _omc\q1224\20261224_140724，想退回就双击 2_Undo.cmd。
+  -> pass 2 moved 0 files; the only text change is our own EnterCar whitelist block being taken out and put back.
+
+================================================================================================
+D. INDEPENDENT AUDIT (audit_mock.py, Python, does not read the PowerShell log)
+================================================================================================
+units checked 140
+PROBLEMS 0
+checks: no file with a 1218+ checksum left (1163 paths), no EM2 port file, every add-on file present with its
+checksum, no file of the 4 rejected vehicles, no v2in1 block, EnterCar block once, no .pscript, no dropped id in
+Lang / Specs, no EM2 mission in campaign.xml and exactly one final="1", legacy unit folders gone, old logs gone,
+every OMC unit.xml prototype present, no unit over 6 seats.
+
+================================================================================================
+E. UNDO (2_Undo.cmd twice after two runs)
+================================================================================================
+Undo restored every file the two runs moved, edited or added; compared with the dirty mock: 0 missing.
+Left as they are (by design): the files 1.70.35 / 1.70.37 themselves write or patch in place (1028 package files,
+attachfirehose / putincar / LAChase / seat counts / EM3 LA music). They are the 18 Dec versions and carry their own
+backups in _omc\upgrade_backup and _omc\fix_backup.
+
+================================================================================================
+F. PREFLIGHT / SDK / CINT on the restored mock
+================================================================================================
+preflight.py: 0 findings concern the add-on units. The other findings are mock gaps (base-OMC models
+and helicopter / pursuit prototypes that only exist on the real PC, non-ASCII bytes and one duplicate object in his
+own LA command scripts of 12-17, Lang/en/command.xml from the Submod zip) and are identical before and after.
+sdkcheck2.py on entercar / LAVehicleSwitcher / LASiren after the install: files 3, problems 0.
+CINT 5.16.12 fake engine (sim/run.py, 6 seeds): LAVehicleSwitcher 6 recovered dictionary messages in CheckTarget,
+LASiren 6 + 1 abort in VcmdSiren seed 0, entercar loops at line 23 - exactly the same counts and kinds on his
+18 Dec baseline versions of the same three scripts (omc_switcher67_patched / omc_siren68_patched / 12-17 entercar),
+so they come from the simulator, not from this package. No fake C++ stubs were added.
+
+================================================================================================
+G. SECOND-HAND DELL G3 SMOOTHNESS PROFILE
+================================================================================================
+Dell G3 (i5/i7-8300H class, GTX 1050/1650 mobile 4 GB, 8 GB RAM, SATA SSD/HDD) profile of the add-on
+
+vehicle unit                       tris    tex MB    PNG MB   VRAM MB
+273omc_us30_amb                    9206      1.33      1.01      1.33
+274omc_us30_doc                    8076      1.33      1.28      1.33
+277omc_de_opelblitz_san            7491      1.67      1.03      1.67
+278omc_yu01_golf2                  8598      1.67      0.87      1.67
+280omc_yu03_z101                   2854      1.33      0.88      1.33
+282omc_yu05_pf125p                 7756      1.33      0.90      1.33
+284omc_yu08_imv1600                5864      1.33      0.88      1.33
+272omc_us30_conv_chief             8552      1.33      1.28      1.33
+286omc_yu09_tam110                 5062      1.33      1.06      1.33
+271omc_us30_conv                   8552      1.33      1.26      1.33
+283omc_yu07_z1300                  4850      1.33      0.95      1.33
+285omc_yu08_imv1600_mil            5864      1.33      0.93      1.33
+TOTAL 12 vehicles                 82725     16.67     12.33
+
+PNG (V12 as shipped): every 1024 texture is decoded on the CPU to 4.0 MB RGBA, mip maps built at load, uploaded uncompressed (5.3 MB VRAM).
+DDS (this package):   DXT5 with full mip chain, 1.33 MB on disk = 1.33 MB in VRAM, no decode, no mip build -> no hitch when the buy menu or Change Variant loads it.
+measured here: decoding 10 V12 PNG textures took 0.15 s CPU (sandbox core); the DDS need none.
+
+Icons: all UI icons DXT3 128-byte original header, no mips (same as the game's own icons; the buy menu reads them 1:1).
+Scripts / timers added by the add-on: 0 command scripts, 0 timers, 0 Game::GetActors loops; only one if-line per car / person in EnterCar (runs on click).
+Seats: every kept unit <= 6 (checked in unit.xml).
+
+Compared with V12 as shipped: 12 vehicles x 1-2 textures no longer decoded and mip-mapped on the CPU at buy-menu /
+Change Variant time (about 16.7 MB compressed in VRAM instead of about 70 MB uncompressed). Of the four models over
+9,000 triangles, 279 / 281 / 275 are removed; 273 (9,206) stays on its other scores, with a rework target in the scorecard.
+
+================================================================================================
+H. FIX AFTER THE PLAYER'S VIDEO (14:18): window closed right after "==== 第 1 步 ===="
+================================================================================================
+Cause (most likely): step 1 copied the old V12 / E2A backup folders of _omc file by file into
+_omc\quarantine_r1224\<time>\files\<whole old path>. On E:\SteamLibrary\...\Project Nostalgia EM3 (79 chars)
+the deepest of those paths go past the Windows 260-character limit -> PathTooLongException -> the script stopped
+and the window closed before anything was written.
+Changes:
+  1. quarantine is now short and flat: _omc\q1224\<time>\f\000123.bin + moved.tsv; old backup folders are moved
+     as ONE folder (Directory.Move, no deep copy). Longest path written below the mod folder: 132 chars (212 on his PC).
+  2. every file operation is wrapped: a file that cannot be moved / read is logged as [没做成，跳过] and skipped.
+  3. a trap writes the error, the line number and the line into Nostalgia_Restore_log.txt, which is now written
+     line by line while the run goes (it exists even after a crash).
+  4. 1_Clean_and_Install.cmd / 2_Undo.cmd / 3_Check_Only.cmd end with "pause": the window stays open in every case.
+  5. read-only files: attribute cleared before moving.
+  6. 2_Undo.cmd also understands the folder the first (crashed) run left in _omc\quarantine_r1224.
+Tests: deep read-only V12 archive folder seeded into the mock; pass 1 + pass 2 + audit = 0 problems; simulated crash
+-> message + line in the log, exit 3; undo of both runs -> 0 files missing, deep folder back in place.
+
+
+I. r1224 third build (24 Dec 15:05): upgrade over the first r1224 install
+   State A = dirty mock + first r1224 package (rc 0, 问题 0).
+   New package run 1 over state A: rc 0, 问题 0. Run 2: rc 0, 问题 0.
+   Checked byte for byte after run 2: person 067 and 043 icons = previous files; vehicle 165 and 132 icons = 1.70.35
+   files; 273 card = new render; omc_us30_amb.e4p = fixed (lights 3,3,3,3,2); all OMC e4p parse; LASiren has the
+   new car groups. Audit: 0 problems except 4 kit log files left in the mod folder (normal without -CleanLegacy).
+
+J. r1224 fourth build (24 Dec 15:36): seat figures added
+   New package twice over state A: rc 0 / 问题 0 both times. All 939 addon files on disk match the manifest sha256.
+   Undo after the second run: rc 0.
