@@ -1,0 +1,14 @@
+# r1232: TerrainClass of the main prototype (1 car, 2 truck and RTW, 3 four-wheel drive). Prototype file name without .e4p.
+omc_uaz452_03|3
+omc_uaz452_army|3
+omc_uaz452_4x4|3
+omc_su_uaz452_tamro|3
+omc_lr109_west|3
+omc_lr109_mtn|3
+omc_unimog404_rtw|3
+omc_m170_army|3
+omc_m170_rescue|3
+omc_m43_army|3
+omc_m43_rescue|3
+omc_wc54|3
+omc_wc54_winter|3

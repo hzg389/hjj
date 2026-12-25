@@ -1,0 +1,7 @@
+# key|text (r1232) names for the in-game portrait label; other units take the name of the buy screen (ID_NAME_...)
+ID_PORTRAIT_OMC_P_RURAL_DOCTOR|Rural Doctor
+ID_PORTRAIT_OMC_P_SAR_HANDLER|SAR Dog Handler
+ID_PORTRAIT_OMC_TEAM_YU|Hitna pomoc Stretcher Team
+ID_PORTRAIT_OMC_P_YU_DOCTOR|Hitna pomoc Doctor (Yugoslavia)
+ID_PORTRAIT_OMC_P_YU_MEDIC|Hitna pomoc Medic (Yugoslavia)
+ID_PORTRAIT_OMC_FELDSHER|Feldsher (USSR)

@@ -1,0 +1,31 @@
+# r1232: persons that may also ride in these cars (count 0 = you put them in by hand in the buy screen).
+# vehicle unit folder name without the number|unit ids split by ','. A car keeps at most 6 kinds of person (the buy screen shows 6).
+omc_us30_amb|OMC_P_RURAL_DOCTOR
+omc_us30_doc|OMC_P_RURAL_DOCTOR
+omc_p13_rural|OMC_P_RURAL_DOCTOR
+omc_wagon_1959|OMC_P_RURAL_DOCTOR
+omc_carryall_1964|OMC_P_RURAL_DOCTOR
+omc_private_wagon|OMC_P_RURAL_DOCTOR
+omc_patrol_combo_1962|OMC_P_RURAL_DOCTOR
+omc_us35_meridian_sx|OMC_P_RURAL_DOCTOR,OMC_ATTENDANT
+omc_us28_medquad|OMC_P_RURAL_DOCTOR,OMC_ATTENDANT
+omc_us71_sardog|OMC_P_SAR_HANDLER,OMC_PARAMEDIC_COUNTY
+rescuedogvehicle|OMC_P_SAR_HANDLER
+omc_lr109_mtn|OMC_P_SAR_HANDLER
+omc_yu01_golf2|OMC_P_YU_MEDIC,OMC_P_YU_DOCTOR
+omc_yu02_yugo|OMC_P_YU_MEDIC,OMC_P_YU_DOCTOR
+omc_yu03_z101|OMC_P_YU_MEDIC,OMC_P_YU_DOCTOR
+omc_yu04_lada2104|OMC_P_YU_MEDIC,OMC_P_YU_DOCTOR
+omc_yu05_pf125p|OMC_P_YU_MEDIC,OMC_P_YU_DOCTOR
+omc_yu08_imv1600|OMC_P_YU_MEDIC,OMC_P_YU_DOCTOR
+omc_vaz2102_yu|OMC_P_YU_MEDIC,OMC_P_YU_DOCTOR
+g67_vaz_ktw_yu|OMC_P_YU_MEDIC,OMC_P_YU_DOCTOR
+g67_vaz_housecall_yu|OMC_P_YU_DOCTOR,OMC_P_YU_MEDIC
+omc_su_raf2203|OMC_FELDSHER
+omc_su_raf22031|OMC_FELDSHER
+omc_su_raf_tamro|OMC_FELDSHER
+omc_su_zil118a|OMC_FELDSHER
+omc_su_uaz452_tamro|OMC_FELDSHER
+omc_uaz452_03|OMC_FELDSHER
+omc_uaz452_army|OMC_FELDSHER
+omc_uaz452_4x4|OMC_FELDSHER

@@ -1,0 +1,7 @@
+# r1231: units the owner rejected after seeing them in the game (rework order G45). They leave the buy lists until the
+# rework comes back and passes 95 of 100; their files stay in the mod, the unit folder waits in _omc\q1231.
+# 2_Undo.cmd puts them back. Delete a line here and run 1_Repair.cmd again to keep that unit.
+283omc_yu07_z1300
+303omc_su_raf2203
+304omc_su_raf22031
+308omc_su_raf_tamro
