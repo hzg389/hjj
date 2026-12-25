@@ -1,0 +1,122 @@
+omc_aerial100_city  1968    12 V  79%
+omc_aerial100_cty  1968    12 V  79%
+omc_t9_armored_prisoner_1960_swat  1960    12 V  68%
+omc_t9_armored_prisoner_1960_sheriff  1960    12 V  68%
+omc_as66  1966    12 V  75%
+omc_boat_transporter  1965    12 V  75%
+omc_brush_patrol_1962  1962    12 V  68%
+omc_v218  1962    12 V  68%
+omc_ccfd_invalid_coach_60s  1969    12 V  75%
+omc_conv356_ccfd  1963    12 V  68%
+omc_conv356_gc  1963    12 V  68%
+omc_conv56_city  1956    12 V  62%
+omc_conv62_sheriff  1962    12 V  68%
+omc_de_opelblitz  1948  68 PS  6 V  52%
+omc_de_opelblitz_san  1948  68 PS  6 V  52%
+omc_dive68  1968    12 V  79%
+omc_dl18_gc  1958    12 V  66%
+omc_engine_conv_1952  1952    6 V  52%
+omc_v213  1952    6 V  52%
+omc_engine_open_1958  1958    12 V  62%
+omc_v210  1958    12 V  62%
+omc_county_1962  1962    12 V  68%
+omc_v212  1962    12 V  68%
+omc_engine_closed_1965  1965    12 V  75%
+omc_v211  1965    12 V  75%
+omc_fbi52_unmarked  1952    6 V  52%
+omc_fbi59_unmarked  1959    12 V  62%
+omc_fbi64_unmarked  1964    12 V  68%
+omc_fire50  1953    6 V  52%
+omc_v208  1953    6 V  52%
+omc_gaz21_mil  1966    12 V  75%
+omc_gaz22b_1962  1962  80 PS  12 V  68%
+omc_heavy_utility_1967  1967    12 V  79%
+omc_v216  1967    12 V  75%
+omc_heli_bell204  1966    12 V  75%
+omc_heli_bell47  1958    12 V  62%
+omc_heli_h13  1953    6 V  52%
+omc_heli_h34  1956    12 V  62%
+omc_heli_hiller  1962    12 V  68%
+omc_heli_ka18  1962    12 V  68%
+omc_heli_mi2  1968    12 V  75%
+omc_heli_s51_usar  1952    6 V  52%
+omc_heli_s55  1956    12 V  62%
+omc_heli_sh2_flake  1966    12 V  75%
+omc_highway_1956  1956    12 V  62%
+omc_v222  1956    12 V  62%
+omc_ht41  1941  90 PS  6 V  52%
+omc_v226  1941    6 V  52%
+omc_lafd_ra_chevy  1969    12 V  75%
+omc_light50  1953    6 V  56%
+omc_v209  1953    6 V  52%
+omc_light69  1969    12 V  75%
+omc_light_air_1963  1963    12 V  68%
+omc_v215  1963    12 V  68%
+omc_m43_army  1953    6 V  56%
+omc_m43_rescue  1962    12 V  66%
+omc_med_2cv  1960  12 PS  6 V  47%
+omc_med_moke  1965  34 PS  12 V  70%
+omc_micu70  1969    12 V  75%
+omc_naw_hanomag  1969    12 V  75%
+omc_city_bw_1958  1958    12 V  62%
+omc_v221  1958    12 V  62%
+omc_twin_1966  1966    12 V  75%
+omc_v225  1966    12 V  75%
+omc_pursuit69  1969    12 V  75%
+omc_quad_1960  1960    12 V  66%
+omc_v217  1960    12 V  62%
+g67_raf977_provincial  1968    12 V  75%
+omc_rescue_squad_1960  1960    12 V  66%
+omc_v214  1960    12 V  68%
+omc_rescue_pumper_1964  1964    12 V  72%
+omc_v219  1964    12 V  68%
+omc_sd46_ambulance  1946    6 V  52%
+omc_v230  1946    6 V  52%
+omc_sd46_fire  1946    6 V  52%
+omc_wagon_1959  1959    12 V  62%
+omc_v227  1959    12 V  62%
+omc_carryall_1964  1964    12 V  68%
+omc_v228  1964    12 V  68%
+omc_patrol_combo_1962  1962    12 V  68%
+omc_v229  1962    12 V  68%
+omc_sheriff_1962  1962    12 V  68%
+omc_v223  1962    12 V  68%
+omc_staff69_rc  1969    12 V  75%
+omc_su_am1  1956  90 PS  12 V  62%
+omc_su_am1_gai  1962  90 PS  12 V  68%
+omc_su_zil118a  1967  150 PS  12 V  80%
+omc_t7_armored_car_1963_swat  1963    12 V  72%
+omc_t7_command_post_1962  1962    12 V  68%
+omc_t7_emergency_truck_1965  1965    12 V  79%
+omc_t7_paddy_wagon_1956  1956    12 V  62%
+omc_t7_personnel_bus_1962  1962    12 V  72%
+omc_t7_prisoner_van_1964_sheriff  1964    12 V  68%
+omc_t7_riot_truck_1967_swat  1967    12 V  73%
+omc_t8_armored_car_1963_swat  1963    12 V  72%
+omc_t8_command_post_1962  1962    12 V  68%
+omc_t8_emergency_truck_1965  1965    12 V  79%
+omc_t8_paddy_wagon_1956  1956    12 V  62%
+omc_t8_personnel_bus_1962  1962    12 V  72%
+omc_t8_prisoner_van_1964_sheriff  1964    12 V  68%
+omc_t8_riot_truck_1967_swat  1967    12 V  73%
+omc_uaz452_03  1967    12 V  75%
+omc_uaz452_army  1967    12 V  75%
+omc_unimog404_rtw  1968    12 V  79%
+omc_unmarked_1964  1964    12 V  68%
+omc_v224  1964    12 V  68%
+omc_us28_medquad  1928  20 PS  magneto  30%
+omc_us30_amb  1937  85 PS  6 V  45%
+omc_us30_conv_chief  1936  85 PS  6 V  45%
+omc_us30_conv  1936  85 PS  6 V  45%
+omc_us30_doc  1937  85 PS  6 V  45%
+omc_us34_radio_car  1934  85 PS  6 V  45%
+omc_us35_meridian_sx  1935  150 PS  6 V  50%
+omc_us35_wagon  1935  85 PS  6 V  45%
+omc_us36_pumper  1936  150 PS  6 V  50%
+omc_us37_squad  1937  130 PS  6 V  45%
+omc_us60_eng_truck  1956  167 PS  12 V  67%
+omc_us65_coroner  1965  300 PS  12 V  80%
+omc_v220  1962    12 V  68%
+omc_wagon59_seat  1959    12 V  62%
+omc_wc54  1942  92 PS  6 V  52%
+omc_wc54_winter  1942  92 PS  6 V  52%
