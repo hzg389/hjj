@@ -1,0 +1,21 @@
+﻿Nostalgia EM3 V1.6.6 Build 5 小补丁 D   模式 install   PowerShell 5.1.22621.4391
+模组位置  E:\SteamLibrary\steamapps\common\EMERGENCY 4 Deluxe\Mods\Project Nostalgia EM3
+第一步  核对下载的文件有没有损坏
+  1552 个文件全部完好
+第二步  放模型 贴图 灯光 图标
+  新增 153  更新 152  已经一样 1202  模组里没有这个单位所以跳过 0
+  直升机旋翼退回小补丁 C 之前的样子 34 个文件，其中 34 个取自你自己的备份
+  就地改好的原型 10 处，没改成 0 处
+  苏联新担架队 9 种
+第三步  医疗授权 追捕车门 担架队 警笛
+  写入 9 处，之前已有 24 处，换掉警笛 0 种，录音不在所以没换 0 种
+第四步  调整车上的人员
+  潜水员单位在，配到 10 辆车  OMC_RESCUE60 OMC_HEAVY67 OMC_RPUMPER64 OMC_DIVE68 OMC_DIVE70 OMC_RESCUE60_V2 OMC_HEAVY67_V2 OMC_RPUMPER64_V2 OMC_BOAT_TRANSPORTER OMC_CRANE65
+  调整 10 辆，已经一样 4 辆，缺人员单位所以没动 0 辆
+第五步  人员等级
+  1 种人员定为 3 级，走路和干活恢复正常速度
+第六步  名字 说明 头像登记
+  补上或改好 15 条文字，2 个语言文件
+第七步  查缺的零件
+  没有缺的零件
+装好了，直接开游戏。新增 154，更新 213。不满意双击 2_Undo.cmd 退回。
